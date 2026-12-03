@@ -255,7 +255,7 @@ jobs:
                   for token in argv:
                       cmd += ["--run", token]
                   if "PLAYER_PROMPT" in (row.get("env") or {}):
-                      cmd += ["--use-llm", "--llm-model", "anthropic/claude-haiku-5.5"]
+                      cmd += ["--use-llm", "--llm-model", "anthropic/claude-haiku-4.5"]
                   for key, value in (row.get("env") or {}).items():
                       cmd += ["--secret-env", f"{key}={value}"]
                   # The command is NOT echoed: --secret-env values are policy secrets.
