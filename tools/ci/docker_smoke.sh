@@ -234,7 +234,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         with open(calls_file, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"slot": self.headers.get("X-Coworld-Player-Slot"), "model": body.get("model")}) + "\n")
         payload = json.dumps({
-            "model": body.get("model", "anthropic/claude-haiku-4.5"),
+            "model": body.get("model", "anthropic/claude-haiku-5.5"),
             "content": [{"type": "text", "text": json.dumps(action)}],
             "usage": {"input_tokens": 100, "output_tokens": 30},
             "stop_reason": "end_turn",

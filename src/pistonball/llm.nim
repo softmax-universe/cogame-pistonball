@@ -20,7 +20,7 @@ type
     attempts*: seq[DecisionAttempt]
 
 proc newLlmClient*(): LlmClient =
-  result = LlmClient(model: getEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-4.5"))
+  result = LlmClient(model: getEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-5.5"))
   result.sidecarEndpoint = getEnv("COWORLD_LLM_ENDPOINT").strip().strip(
     chars = {'/'}, leading = false)
   result.disabled = result.sidecarEndpoint.len == 0
